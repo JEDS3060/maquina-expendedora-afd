@@ -1,0 +1,169 @@
+/* ESTILOS */
+:root { --primario: #007AFF; --exito: #34C759; --peligro: #FF3B30; --fondo: #F5F5F7; --tarjeta: #FFFFFF; }
+
+body { 
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+    
+    /* --- FONDO --- */
+ 
+    background-image: url('../img/fondo-donas.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+    background-attachment: fixed; 
+
+    padding: 20px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+    color: #1d1d1f; 
+}
+
+.contenedor-principal { 
+    
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px); 
+    
+    width: 100%; 
+    max-width: 1500px; 
+    border-radius: 20px; 
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3); 
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column; 
+}
+
+/* ENCABEZADO */
+header { background: #1c1c1e; color: white; padding: 20px; text-align: center; }
+h1 { margin: 0; font-size: 1.5rem; letter-spacing: 1px; }
+.subtitulo { color: #8e8e93; font-size: 0.85rem; margin-top: 5px; text-transform: uppercase; letter-spacing: 2px; }
+
+/* PANEL DE ESTADO (Display LED) */
+.panel-display { background: #000; color: #0f0; font-family: 'Courier New', monospace; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #333; }
+.grupo-display { text-align: right; }
+.etiqueta-display { font-size: 0.7rem; color: #666; margin-bottom: 2px; }
+.valor-estado { font-size: 1.5rem; font-weight: bold; }
+.insignia-estado { background: #333; color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 1.2rem; border: 1px solid #555; }
+
+/* AREA PRINCIPAL (GRID DE 3 COLUMNAS) */
+.area-principal { 
+    padding: 20px; 
+    display: grid; 
+    /* Columna 1 (Monedas): 250px | Columna 2 (Productos): Flexible | Columna 3 (Log): 350px */
+    grid-template-columns: 250px 1fr 350px; 
+    gap: 20px; 
+    align-items: start; 
+}
+
+fieldset { border: 1px solid #e5e5ea; border-radius: 12px; padding: 15px; margin-bottom: 15px; background: rgba(255,255,255,0.5); }
+legend { font-weight: 700; color: #1c1c1e; padding: 0 5px; font-size: 0.9rem; }
+
+/* MONEDAS  */
+.grid-monedas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; justify-items: center; }
+
+.btn-moneda { 
+    background: transparent; 
+    border: none; 
+    padding: 0; 
+    cursor: pointer; 
+    transition: transform 0.1s; 
+    width: 70px; 
+    height: 70px;
+}
+.btn-moneda img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); 
+}
+.btn-moneda:active { transform: scale(0.90); }
+
+.nota-pie { font-size: 0.7rem; color: #666; text-align: center; margin-top: 10px; }
+
+/* CONTROLES */
+.btn-control { width: 100%; padding: 15px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; color: white; font-size: 1rem; margin-top: 5px; }
+.btn-devolver { background-color: var(--peligro); }
+.btn-devolver:disabled { background-color: #ccc; cursor: not-allowed; }
+
+/* PRODUCTOS  */
+.grid-productos { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 10px; 
+   
+}
+
+.btn-prod { 
+    background: #F2F2F7; 
+    border: 2px solid transparent; 
+    padding: 8px; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    text-align: center; 
+    transition: all 0.2s; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: space-between; 
+    height: 140px; 
+}
+.btn-prod:hover { background: #E5E5EA; transform: translateY(-2px); }
+
+/* Contenedor de Imagen de Producto */
+.contenedor-img-prod {
+    width: 70px; 
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.img-prod { 
+    max-width: 100%; 
+    max-height: 100%; 
+    object-fit: contain; 
+} 
+
+.info-prod { line-height: 1.2; width: 100%; }
+.nombre-prod { font-size: 0.75rem; font-weight: 700; display: block; color: #333; margin-bottom: 2px;}
+.precio-prod { font-size: 0.9rem; color: var(--primario); font-weight: 800; }
+
+/* Feedback visual (Borde Verde) */
+.btn-prod.alcance { border-color: var(--exito); background-color: #E8F5E9; box-shadow: 0 0 10px rgba(52, 199, 89, 0.2); }
+
+
+/* --- COLUMNA 3: HISTORIAL (LOG) --- */
+.contenedor-historial { 
+    margin: 0; 
+    border: 1px solid #e5e5ea; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    background: #fff;
+    height: 100%; 
+    max-height: 650px; 
+    display: flex;
+    flex-direction: column;
+}
+
+.encabezado-historial { background: #f2f2f7; padding: 10px; font-weight: bold; font-size: 0.8rem; display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; text-align: center; border-bottom: 1px solid #d1d1d6; }
+
+.cuerpo-historial { 
+    flex-grow: 1; 
+    overflow-y: auto; 
+    font-family: monospace; 
+    font-size: 0.85rem; 
+    background: #fff; 
+}
+
+.fila-historial { display: grid; grid-template-columns: 1fr 1fr 1fr 2fr; padding: 8px; border-bottom: 1px solid #f0f0f0; text-align: center; align-items: center; }
+.fila-historial:nth-child(even) { background: #fafafa; }
+.msg-error { color: var(--peligro); font-weight: bold; }
+.msg-exito { color: var(--exito); font-weight: bold; }
+
+
+@media (max-width: 950px) { 
+    .area-principal { grid-template-columns: 1fr; } 
+    .contenedor-historial { height: 300px; }
+}

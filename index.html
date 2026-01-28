@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expendedora FES - Autómata Finito</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<div class="contenedor-principal">
+    
+    <header>
+        <h1>🍬 Expendedora Mexicana</h1>
+        <div class="subtitulo">Modelo de Autómata Finito Determinista (AFD)</div>
+    </header>
+
+    <div class="panel-display">
+        <div>
+            <div class="etiqueta-display">ESTADO (q0-q25)</div>
+            <div class="insignia-estado" id="lblEstado">q0</div>
+        </div>
+        <div class="grupo-display">
+            <div class="etiqueta-display">SALDO ACUMULADO</div>
+            <div class="valor-estado">$<span id="lblSaldo">0</span></div>
+        </div>
+    </div>
+
+    <div class="area-principal">
+        
+        <div>
+            <fieldset>
+                <legend>1. Insertar Monedas</legend>
+                <div class="grid-monedas">
+                    <button class="btn-moneda" onclick="procesar('1')" title="Un Peso">
+                        <img src="img/1.png" alt="$1">
+                    </button>
+                    <button class="btn-moneda" onclick="procesar('2')" title="Dos Pesos">
+                        <img src="img/2.png" alt="$2">
+                    </button>
+                    <button class="btn-moneda" onclick="procesar('5')" title="Cinco Pesos">
+                        <img src="img/5.png" alt="$5">
+                    </button>
+                    <button class="btn-moneda" onclick="procesar('10')" title="Diez Pesos">
+                        <img src="img/10.png" alt="$10">
+                    </button>
+                </div>
+                <p class="nota-pie">
+                    *Tope máximo q25 (Se devuelve el excedente).
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>3. Acciones</legend>
+                <button class="btn-control btn-devolver" id="btnDevolver" onclick="procesar('D')" disabled>
+                    DEVOLVER DINERO (D)
+                </button>
+            </fieldset>
+        </div>
+
+        <fieldset>
+            <legend>2. Seleccionar Producto</legend>
+            <div class="grid-productos" id="contenedorProductos">
+                </div>
+        </fieldset>
+
+        <div class="contenedor-historial">
+            <div class="encabezado-historial">
+                <div>Hora</div>
+                <div>Transición</div>
+                <div>Entrada</div>
+                <div>Mensaje</div>
+            </div>
+            <div class="cuerpo-historial" id="tablaHistorial">
+                <div class="fila-historial">
+                    <div>--:--</div>
+                    <div>Inicio</div>
+                    <div>-</div>
+                    <div>Sistema iniciado</div>
+                </div>
+            </div>
+        </div>
+
+    </div> </div> <script src="app.js"></script>
+
+</body>
+</html>
